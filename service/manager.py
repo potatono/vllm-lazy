@@ -157,7 +157,7 @@ class ModelManager:
         if cfg.trust_remote_code:
             cmd += ["--trust-remote-code"]
 
-        log_path = _project_root() / "logs" / f"vllm-{cfg.name}.log"
+        log_path = _project_root() / "log" / f"vllm-{cfg.name}.log"
         log_path.parent.mkdir(exist_ok=True)
 
         logger.info("Launching model %r: %s", cfg.name, " ".join(cmd))

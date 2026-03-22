@@ -24,8 +24,8 @@ if ! .venv/bin/python -c "import vllm" 2>/dev/null; then
     echo "  nvidia-smi"
 fi
 
-echo "==> Creating logs directory"
-mkdir -p "$SCRIPT_DIR/logs"
+echo "==> Creating log directory"
+mkdir -p "$SCRIPT_DIR/log"
 
 echo ""
 echo "Setup complete."

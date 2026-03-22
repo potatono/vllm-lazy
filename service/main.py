@@ -20,7 +20,7 @@ from service.manager import ModelManager
 # ---------------------------------------------------------------------------
 
 def _setup_logging(log_level: str, max_bytes: int, backup_count: int) -> None:
-    logs_dir = Path(__file__).parent.parent / "logs"
+    logs_dir = Path(__file__).parent.parent / "log"
     logs_dir.mkdir(exist_ok=True)
 
     fmt = logging.Formatter(
