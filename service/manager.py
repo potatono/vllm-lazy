@@ -141,7 +141,7 @@ class ModelManager:
     async def _launch_model(self, state: ModelState) -> None:
         cfg = state.config
         cmd = [
-            "python", "-m", "vllm.entrypoints.openai.api_server",
+            ".venv/bin/python", "-m", "vllm.entrypoints.openai.api_server",
             "--host", "127.0.0.1",
             "--port", str(state.port),
             "--model", cfg.model,

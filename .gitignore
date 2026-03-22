@@ -1,4 +1,7 @@
 log
 .claude
 .venv
+*.pyc
+__pycache__/
+
 

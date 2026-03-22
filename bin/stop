@@ -1,0 +1,5 @@
+#!/bin/sh
+
+cd "$(dirname "$0")/.."
+
+exec supervisorctl -c conf/supervisor/supervisord.conf shutdown
