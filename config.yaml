@@ -1,0 +1,24 @@
+service:
+  host: "0.0.0.0"
+  port: 8556
+  internal_port_base: 8557     # vLLM subprocesses use ports 8557, 8558, ...
+  log_level: "INFO"
+  log_max_bytes: 10485760      # 10 MiB per log file
+  log_backup_count: 5
+
+models:
+  - name: "mistral-7b"
+    model: "mistralai/Mistral-7B-Instruct-v0.3"
+    quantization: null
+    dtype: "bfloat16"
+    max_model_len: 32768
+    tensor_parallel_size: 1
+    inactivity_timeout: 900    # 15 minutes
+
+  - name: "qwen3.5-9b"
+    model: "cyankiwi/Qwen3.5-9B-AWQ-BF16-INT8"
+    quantization: null               # let vLLM auto-detect (cyankiwi may use compressed-tensors)
+    dtype: "auto"
+    max_model_len: 32768
+    tensor_parallel_size: 1
+    inactivity_timeout: 900
