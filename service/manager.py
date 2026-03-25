@@ -28,6 +28,7 @@ class ModelState:
     process: Optional[subprocess.Popen] = None
     last_used: float = 0.0
     loading: bool = False
+    loaded: bool = False
     load_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
@@ -83,6 +84,7 @@ class ModelManager:
                 "object": "model",
                 "created": now,
                 "owned_by": "local",
+                "loaded": state.loaded,
             }
             for state in self._states.values()
         ]
@@ -126,8 +128,10 @@ class ModelManager:
                 await self._launch_model(state)
                 await self._wait_for_ready(state)
                 state.last_used = time.monotonic()
+                state.loaded = True
             except Exception:
                 state.process = None
+                state.loaded = False
                 raise
             finally:
                 state.loading = False
@@ -227,6 +231,7 @@ class ModelManager:
         except ProcessLookupError:
             pass  # already dead
         state.process = None
+        state.loaded = False
         logger.info("Model %r unloaded", state.config.name)
 
     # ------------------------------------------------------------------
